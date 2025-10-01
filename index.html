@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resume — Pixel-Perfect Figma Conversion</title>
+
+    <style>
+        /* ==========================
+       Variables & Reset
+       ========================== */
+        :root {
+            --pink-100: #fff1f6;
+            --pink-500: #ec4899;
+            --red-500: #ef4444;
+            --muted: #6b7280;
+            --card-bg: #ffffff;
+            --max-width: 1200px;
+            --radius: 12px;
+            --shadow-sm: 0 6px 18px rgba(16, 24, 40, 0.06);
+            --shadow-md: 0 12px 30px rgba(16, 24, 40, 0.09);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            height: 100%;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            color: #0f172a;
+            background: #ffffff;
+            line-height: 1.45;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: clamp(90%, 90vw, var(--max-width));
+            margin: 0 auto;
+        }
+
+        /* ==========================
+       Header / Navbar
+       ========================== */
+        header {
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.04);
+            backdrop-filter: blur(6px);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: clamp(14px, 2vw, 22px) 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: clamp(18px, 1.5vw, 20px);
+            color: var(--pink-500);
+        }
+
+        .brand .logo {
+            width: clamp(36px, 3vw, 42px);
+            height: clamp(36px, 3vw, 42px);
+            border-radius: 10px;
+            background: linear-gradient(135deg, #fbcfe8, #f472b6);
+            box-shadow: var(--shadow-sm);
+        }
+
+        nav.primary {
+            display: flex;
+            gap: clamp(12px, 2vw, 22px);
+            align-items: center;
+        }
+
+        nav.primary a {
+            color: var(--muted);
+            font-weight: 600;
+            transition: color 0.18s ease;
+        }
+
+        nav.primary a:hover {
+            color: var(--pink-500);
+        }
+
+        .cta {
+            background: var(--red-500);
+            color: #fff;
+            padding: clamp(8px, 1vw, 10px) clamp(12px, 2vw, 16px);
+            border-radius: 999px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .cta:active {
+            transform: translateY(1px);
+        }
+
+        /* ==========================
+       Hero Section
+       ========================== */
+        .hero {
+            background: var(--pink-100);
+            padding: clamp(36px, 5vw, 56px) 0;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr minmax(280px, 420px);
+            gap: clamp(16px, 3vw, 32px);
+            align-items: center;
+        }
+
+        .hero-left h1 {
+            font-size: clamp(28px, 4vw, 40px);
+            margin-bottom: 14px;
+            line-height: 1.05;
+            font-weight: 800;
+            color: #0b1220;
+        }
+
+        .lead {
+            color: var(--muted);
+            font-size: clamp(14px, 1.2vw, 16px);
+            margin-bottom: 18px;
+            max-width: 58ch;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: clamp(8px, 2vw, 12px);
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            padding: clamp(10px, 1.2vw, 12px) clamp(14px, 2vw, 18px);
+            border-radius: 999px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .btn-primary {
+            background: var(--pink-500);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: var(--red-500);
+            color: #fff;
+        }
+
+        .visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: auto;
+        }
+
+        .visual .portrait {
+            width: clamp(220px, 35vw, 320px);
+            height: clamp(300px, 45vw, 420px);
+            border-radius: clamp(10px, 2vw, 16px);
+            object-fit: cover;
+            box-shadow: var(--shadow-md);
+            border: 6px solid rgba(255, 255, 255, 0.75);
+        }
+
+        /* Floating Cards */
+        .float-card {
+            position: absolute;
+            background: var(--card-bg);
+            padding: clamp(8px, 1vw, 12px) clamp(10px, 1.5vw, 14px);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: flex-start;
+        }
+
+        .float-rating {
+            top: 8px;
+            left: -36px;
+            width: 170px;
+        }
+
+        .float-stat {
+            bottom: 8px;
+            right: -36px;
+            width: 160px;
+            text-align: center;
+        }
+
+        .float-card .big {
+            font-weight: 800;
+            font-size: clamp(16px, 2vw, 20px);
+        }
+
+        .float-stat .big {
+            color: var(--pink-500);
+        }
+
+        .float-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: clamp(12px, 1vw, 13px);
+        }
+
+        /* ==========================
+       Services Section
+       ========================== */
+        .services {
+            padding: clamp(36px, 5vw, 56px) 0;
+        }
+
+        .services h2 {
+            text-align: center;
+            margin-bottom: clamp(20px, 3vw, 28px);
+            font-size: clamp(20px, 2.5vw, 24px);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: clamp(12px, 2vw, 18px);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: clamp(16px, 2vw, 20px);
+            border: 1px solid rgba(15, 23, 42, 0.05);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card h3 {
+            margin-bottom: 8px;
+            font-size: clamp(16px, 1.8vw, 18px);
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: clamp(12px, 1.2vw, 14px);
+        }
+
+        /* ==========================
+       Footer
+       ========================== */
+        footer {
+            padding: clamp(20px, 3vw, 26px) 0;
+            background: #0f172a;
+            color: #fff;
+            margin-top: 36px;
+        }
+
+        footer p {
+            text-align: center;
+            font-size: clamp(12px, 1.2vw, 14px);
+        }
+
+        /* Accessibility */
+        :focus {
+            outline: 3px solid rgba(236, 72, 153, 0.18);
+            outline-offset: 3px;
+        }
+
+        /* Hide floats on small screens */
+        @media (max-width: 520px) {
+            .float-card {
+                display: none;
+            }
+
+            nav.primary {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav" role="navigation" aria-label="Main Navigation">
+            <div class="brand" aria-hidden="true">
+                <div class="logo"></div>
+                RESUME.CO
+            </div>
+
+            <nav class="primary" aria-label="Primary Navigation">
+                <a href="#">Home</a>
+                <a href="#services">Services</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+
+            <button class="cta">Get A Quote</button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+
+                <div class="hero-left">
+                    <h1>Your Resume <span style="color:var(--red-500);text-decoration:underline;">Deserves A
+                            Yes</span><br>
+                        Let’s Make It Happen
+                    </h1>
+                    <p class="lead">If your resume isn’t getting responses, it’s time for an upgrade. Get an
+                        ATS-optimized
+                        resume crafted by HR experts to help you land more interviews. Our resumes are designed to get
+                        your foot
+                        in the door and place your name at the top of the shortlist.</p>
+
+                    <div class="hero-actions">
+                        <button class="btn-primary">Resume Packages</button>
+                        <button class="btn-secondary">Contact Us</button>
+                    </div>
+                </div>
+
+                <aside class="visual" aria-hidden="true">
+                    <img class="portrait"
+                        src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder"
+                        alt="Portrait">
+
+                    <div class="float-card float-rating" role="note" aria-label="Instructor Rating">
+                        <div class="big">4.9 ⭐</div>
+                        <p>Instructor Rating</p>
+                    </div>
+
+                    <div class="float-card float-stat" role="note" aria-label="Resumes Created">
+                        <div class="big">260+</div>
+                        <p>Online Resumes Created</p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="services" class="services">
+            <div class="container">
+                <h2>You’re Not Just Another Applicant And Your Resume <br>Shouldn’t Look Like One</h2>
+
+                <div class="cards" role="list">
+                    <article class="card" role="listitem">
+                        <h3>A Resume That Passes ATS Filters</h3>
+                        <p>Get a professionally written, keyword-optimized resume that lands in recruiter inboxes—not
+                            rejection
+                            piles.</p>
+                    </article>
+
+                    <article class="card" role="listitem">
+                        <h3>A Cover Letter That Gets Read</h3>
+                        <p>Stand out with a cover letter that speaks directly to the role and reflects your strengths.
+                        </p>
+                    </article>
+
+                    <article class="card" role="listitem">
+                        <h3>A LinkedIn Profile That Works For You</h3>
+                        <p>Attract the right eyes, start conversations, and show up in recruiter searches.</p>
+                    </article>
+
+                    <article class="card" role="listitem">
+                        <h3>Interview Confidence</h3>
+                        <p>Interview preparation with real HR professionals so you speak clearly, confidently, and
+                            convincingly.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="year"></span> RESUME.CO — All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>
